@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>W3Schools HTML Tags Showcase - Anusa P</title>
+</head>
+<body id="top">
+
+  <header>
+    <h1>W3Schools Complete HTML Tags Showcase</h1>
+    <p>Created by <strong>Anusa P</strong> | Pure HTML5 Demonstration (Zero CSS)</p>
+    <nav>
+      <a href="#headings">Headings</a> |
+      <a href="#formatting">Text Formatting</a> |
+      <a href="#quotations">Quotations</a> |
+      <a href="#links-images">Links &amp; Images</a> |
+      <a href="#lists">Lists</a> |
+      <a href="#tables">Tables</a> |
+      <a href="#forms">Forms &amp; Inputs</a> |
+      <a href="#media">Media &amp; Graphics</a> |
+      <a href="#semantic">Semantic &amp; Interactive</a>
+    </nav>
+    <hr>
+  </header>
+
+  <main>
+
+    <section id="headings">
+      <h2>1. Headings &amp; Paragraphs</h2>
+      <h1>Heading Level 1 (&lt;h1&gt;)</h1>
+      <h2>Heading Level 2 (&lt;h2&gt;)</h2>
+      <h3>Heading Level 3 (&lt;h3&gt;)</h3>
+      <h4>Heading Level 4 (&lt;h4&gt;)</h4>
+      <h5>Heading Level 5 (&lt;h5&gt;)</h5>
+      <h6>Heading Level 6 (&lt;h6&gt;)</h6>
+      <p>This is a standard paragraph tag (&lt;p&gt;).<br>This line was separated using a line break (&lt;br&gt;).</p>
+      <hr>
+    </section>
+
+    <section id="formatting">
+      <h2>2. Text Formatting Tags</h2>
+      <ul>
+        <li><b>Bold text (&lt;b&gt;)</b></li>
+        <li><strong>Important text (&lt;strong&gt;)</strong></li>
+        <li><i>Italic text (&lt;i&gt;)</i></li>
+        <li><em>Emphasized text (&lt;em&gt;)</em></li>
+        <li><mark>Marked / Highlighted text (&lt;mark&gt;)</mark></li>
+        <li><small>Smaller text (&lt;small&gt;)</small></li>
+        <li><del>Deleted text (&lt;del&gt;)</del></li>
+        <li><ins>Inserted / Underlined text (&lt;ins&gt;)</ins></li>
+        <li>Subscript text (&lt;sub&gt;): H<sub>2</sub>O</li>
+        <li>Superscript text (&lt;sup&gt;): E = mc<sup>2</sup></li>
+      </ul>
+      <hr>
+    </section>
+
+    <section id="quotations">
+      <h2>3. Quotation &amp; Citation Elements</h2>
+      <p>Short inline quote (&lt;q&gt;): <q>HTML is the standard markup language for Web pages.</q></p>
+      <blockquote cite="https://www.w3schools.com/html/">
+        This is a &lt;blockquote&gt; element used for long quotations indented automatically by the browser.
+      </blockquote>
+      <p>Abbreviation (&lt;abbr&gt;): <abbr title="HyperText Markup Language">HTML</abbr> is fun to learn.</p>
+      <p>Citation (&lt;cite&gt;): <cite>HTML &amp; CSS Reference</cite> compiled by Anusa P.</p>
+      <p>Bi-Directional Override (&lt;bdo&gt;): <bdo dir="rtl">This text is rendered right-to-left.</bdo></p>
+      <address>
+        Contact Author (&lt;address&gt;):<br>
+        Anusa P<br>
+        Web Development Student
+      </address>
+      <hr>
+    </section>
+
+    <section id="links-images">
+      <h2>4. Links &amp; Images</h2>
+      <p>
+        External Link: <a href="https://www.w3schools.com/html/" target="_blank">Visit W3Schools HTML Tutorial</a><br>
+        Email Link: <a href="mailto:aanusa2308@gmail.com">Send Email to Anusa P</a><br>
+        Bookmark Link: <a href="#top">Back to Top</a>
+      </p>
+
+      <figure>
+        <picture>
+          <img src="https://via.placeholder.com/300x120?text=HTML5+Image+Tag" alt="Sample HTML5 Placeholder Image" width="300" height="120">
+        </picture>
+        <figcaption>Figure Caption (&lt;figcaption&gt;): Sample image rendered inside &lt;figure&gt; and &lt;picture&gt;.</figcaption>
+      </figure>
+      <hr>
+    </section>
+
+    <section id="lists">
+      <h2>5. HTML Lists</h2>
+      <h3>Unordered List (&lt;ul&gt;)</h3>
+      <ul>
+        <li>Frontend
+          <ul>
+            <li>HTML5</li>
+            <li>JavaScript</li>
+          </ul>
+        </li>
+        <li>Backend</li>
+      </ul>
+
+      <h3>Ordered List (&lt;ol&gt;)</h3>
+      <ol type="I" start="1">
+        <li>Structure with HTML</li>
+        <li>Style with CSS</li>
+        <li>Add interactivity with JS</li>
+      </ol>
+
+      <h3>Description List (&lt;dl&gt;, &lt;dt&gt;, &lt;dd&gt;)</h3>
+      <dl>
+        <dt>HTML</dt>
+        <dd>HyperText Markup Language</dd>
+        <dt>DOM</dt>
+        <dd>Document Object Model</dd>
+      </dl>
+      <hr>
+    </section>
+
+    <section id="tables">
+      <h2>6. HTML Tables</h2>
+      <table border="1" cellpadding="8" cellspacing="0">
+        <caption>HTML Course Tag Categories (&lt;caption&gt;)</caption>
+        <thead>
+          <tr>
+            <th>Category</th>
+            <th>Tag</th>
+            <th>Purpose</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td rowspan="2">Structure</td>
+            <td>&lt;header&gt;</td>
+            <td>Defines introductory content</td>
+          </tr>
+          <tr>
+            <td>&lt;footer&gt;</td>
+            <td>Defines footer for a document</td>
+          </tr>
+          <tr>
+            <td>Tabular Data</td>
+            <td colspan="2">&lt;table&gt;, &lt;tr&gt;, &lt;th&gt;, &lt;td&gt; (Demonstrating colspan="2")</td>
+          </tr>
+        </tbody>
+        <tfoot>
+          <tr>
+            <td colspan="3">Table Footer (&lt;tfoot&gt;) - Prepared by Anusa P</td>
+          </tr>
+        </tfoot>
+      </table>
+      <hr>
+    </section>
+
+    <section id="forms">
+      <h2>7. Forms &amp; Input Controls</h2>
+      <form oninput="result.value = parseInt(rangeInput.value)">
+        <fieldset>
+          <legend>Personal Details (&lt;fieldset&gt; &amp; &lt;legend&gt;)</legend>
+
+          <label for="fname">Text Input:</label>
+          <input type="text" id="fname" name="fname" value="Anusa P"><br><br>
+
+          <label for="pwd">Password Input:</label>
+          <input type="password" id="pwd" name="pwd" placeholder="Enter password"><br><br>
+
+          <label for="email">Email Input:</label>
+          <input type="email" id="email" name="email" placeholder="name@example.com"><br><br>
+
+          <label for="num">Number Input:</label>
+          <input type="number" id="num" name="num" min="1" max="100" value="18"><br><br>
+
+          <label for="dob">Date Input:</label>
+          <input type="date" id="dob" name="dob"><br><br>
+
+          <label for="favcolor">Color Picker:</label>
+          <input type="color" id="favcolor" name="favcolor" value="#0055ff"><br><br>
+
+          <label for="myfile">File Upload:</label>
+          <input type="file" id="myfile" name="myfile"><br><br>
+
+          <p>Radio Buttons:</p>
+          <input type="radio" id="html" name="fav_lang" value="HTML" checked>
+          <label for="html">HTML</label>
+          <input type="radio" id="js" name="fav_lang" value="JavaScript">
+          <label for="js">JavaScript</label><br><br>
+
+          <p>Checkboxes:</p>
+          <input type="checkbox" id="check1" name="check1" checked>
+          <label for="check1">Learned Semantic Tags</label>
+          <input type="checkbox" id="check2" name="check2">
+          <label for="check2">Learned Form Validation</label><br><br>
+
+          <label for="topic">Select Dropdown (&lt;select&gt; &amp; &lt;optgroup&gt;):</label>
+          <select id="topic" name="topic">
+            <optgroup label="Core HTML">
+              <option value="forms">Forms</option>
+              <option value="tables">Tables</option>
+            </optgroup>
+            <optgroup label="HTML5 APIs">
+              <option value="canvas">Canvas</option>
+              <option value="svg">SVG</option>
+            </optgroup>
+          </select><br><br>
+
+          <label for="browser">Datalist (&lt;datalist&gt;):</label>
+          <input list="browsers" id="browser" name="browser" placeholder="Choose or type...">
+          <datalist id="browsers">
+            <option value="Chrome">
+            <option value="Firefox">
+            <option value="Edge">
+            <option value="Safari">
+          </datalist><br><br>
+
+          <label for="rangeInput">Range Slider &amp; Output (&lt;output&gt;):</label>
+          <input type="range" id="rangeInput" name="rangeInput" min="0" max="100" value="75">
+          <output name="result" for="rangeInput">75</output><br><br>
+
+          <label for="comments">Textarea (&lt;textarea&gt;):</label><br>
+          <textarea id="comments" name="comments" rows="3" cols="40">Write your notes here...</textarea><br><br>
+
+          <button type="submit">Submit (&lt;button&gt;)</button>
+          <input type="reset" value="Reset Form">
+        </fieldset>
+      </form>
+
+      <h3>Progress &amp; Meter Elements</h3>
+      <p>Course Progress (&lt;progress&gt;): <progress value="85" max="100">85%</progress> 85%</p>
+      <p>Disk Usage (&lt;meter&gt;): <meter value="0.6">60%</meter> 60%</p>
+      <hr>
+    </section>
+
+    <section id="media">
+      <h2>8. Media &amp; Graphics</h2>
+
+      <h3>SVG Graphic (&lt;svg&gt;)</h3>
+      <svg width="200" height="100">
+        <rect width="200" height="100" fill="lightgray" />
+        <circle cx="50" cy="50" r="35" fill="orange" />
+        <text x="100" y="55" fill="black">SVG Shape</text>
+      </svg>
+
+      <h3>Canvas Element (&lt;canvas&gt;)</h3>
+      <canvas id="myCanvas" width="200" height="80">
+        Your browser does not support the HTML canvas tag.
+      </canvas>
+      <script>
+        const c = document.getElementById("myCanvas");
+        const ctx = c.getContext("2d");
+        ctx.fillStyle = "#dddddd";
+        ctx.fillRect(0, 0, 200, 80);
+        ctx.font = "16px Arial";
+        ctx.fillStyle = "#000000";
+        ctx.fillText("HTML5 Canvas Box", 25, 45);
+      </script>
+
+      <h3>Audio &amp; Video Controls (&lt;audio&gt; &amp; &lt;video&gt;)</h3>
+      <p>Audio Player:</p>
+      <audio controls>
+        <source src="sample.mp3" type="audio/mpeg">
+        Your browser does not support the audio element.
+      </audio>
+
+      <p>Video Player:</p>
+      <video width="320" height="180" controls>
+        <source src="sample.mp4" type="video/mp4">
+        Your browser does not support the video tag.
+      </video>
+
+      <h3>Inline Frame (&lt;iframe&gt;)</h3>
+      <iframe title="Inline Frame Example" width="350" height="100" srcdoc="<h3>Embedded Iframe Content</h3><p>Rendered using the srcdoc attribute.</p>"></iframe>
+      <hr>
+    </section>
+
+    <section id="semantic">
+      <h2>9. Semantic, Code &amp; Interactive Tags</h2>
+
+      <article>
+        <h3>Computer Code Elements</h3>
+        <p>Inline code (&lt;code&gt;): <code>document.getElementById("demo")</code></p>
+        <p>Keyboard input (&lt;kbd&gt;): Press <kbd>Ctrl</kbd> + <kbd>S</kbd> to save.</p>
+        <p>Sample output (&lt;samp&gt;): <samp>Build succeeded with 0 errors.</samp></p>
+        <p>Variable (&lt;var&gt;): Area = <var>l</var> &times; <var>w</var></p>
+        <pre>
+Preformatted Text (&lt;pre&gt;):
+  Line 1: Preserves spaces
+  Line 2: Preserves line breaks
+        </pre>
+      </article>
+
+      <aside>
+        <p><strong>Aside Note (&lt;aside&gt;):</strong> Published on <time datetime="2026-12-10">December 10, 2026</time>.</p>
+      </aside>
+
+      <h3>Accordion (&lt;details&gt; &amp; &lt;summary&gt;)</h3>
+      <details>
+        <summary>Click to expand HTML Summary</summary>
+        <p>The &lt;details&gt; tag creates a native collapsible widget without any CSS or JavaScript!</p>
+      </details>
+
+      <h3>Native Modal Dialog (&lt;dialog&gt;)</h3>
+      <dialog id="infoDialog">
+        <p>Hello from <strong>Anusa P</strong>! This is a native HTML5 &lt;dialog&gt; modal.</p>
+        <button onclick="document.getElementById('infoDialog').close()">Close Dialog</button>
+      </dialog>
+      <button onclick="document.getElementById('infoDialog').showModal()">Open Native Dialog</button>
+    </section>
+
+  </main>
+
+  <footer>
+    <hr>
+    <p>&copy; 2026 Anusa P. Built using pure HTML5 tags from the W3Schools HTML Course.</p>
+    <p><a href="#top">Return to Top</a></p>
+  </footer>
+
+</body>
+</html>

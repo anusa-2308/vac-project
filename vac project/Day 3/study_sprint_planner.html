@@ -1,0 +1,822 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Study & Sprint Planner | Anusa P</title>
+
+<style>
+:root {
+  --bg: #f4f6fb;
+  --surface: #ffffff;
+  --surface-alt: #eef2ff;
+  --text: #1e293b;
+  --muted: #64748b;
+  --primary: #4f46e5;
+  --primary-dark: #3730a3;
+  --accent: #0ea5e9;
+  --success: #15803d;
+  --danger: #dc2626;
+  --danger-dark: #991b1b;
+  --warning: #b45309;
+  --border: #e2e8f0;
+  --shadow: 0 6px 18px rgba(15, 23, 42, 0.06);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Segoe UI", Roboto, Arial, sans-serif;
+  background-color: var(--bg);
+  color: var(--text);
+  margin: 0;
+  padding: 24px 16px;
+  line-height: 1.5;
+}
+
+.app-wrapper {
+  max-width: 920px;
+  margin: 0 auto;
+}
+
+header.app-header {
+  background: linear-gradient(135deg, #312e81 0%, #4f46e5 55%, #0284c7 100%);
+  color: #ffffff;
+  padding: 28px 24px;
+  border-radius: 16px;
+  box-shadow: var(--shadow);
+  margin-bottom: 24px;
+}
+
+header.app-header h1 {
+  margin: 0 0 6px;
+  font-size: 1.85rem;
+  letter-spacing: -0.02em;
+}
+
+header.app-header .tagline {
+  margin: 0 0 14px;
+  opacity: 0.92;
+  font-size: 0.98rem;
+}
+
+.creator-badge {
+  display: inline-block;
+  background: rgba(255, 255, 255, 0.16);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.stats-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 14px;
+  margin-bottom: 24px;
+}
+
+.stat-card {
+  background: var(--surface);
+  padding: 16px;
+  border-radius: 12px;
+  box-shadow: var(--shadow);
+  border: 1px solid var(--border);
+}
+
+.stat-label {
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--muted);
+  font-weight: 700;
+}
+
+.stat-value {
+  font-size: 1.55rem;
+  font-weight: 700;
+  color: var(--primary);
+  margin-top: 4px;
+}
+
+.panel {
+  background: var(--surface);
+  padding: 22px 24px;
+  border-radius: 14px;
+  box-shadow: var(--shadow);
+  border: 1px solid var(--border);
+  margin-bottom: 24px;
+}
+
+.panel h2 {
+  margin: 0 0 16px;
+  font-size: 1.2rem;
+  color: var(--text);
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 14px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+}
+
+.form-group.full-width {
+  grid-column: 1 / -1;
+}
+
+label {
+  font-size: 0.86rem;
+  font-weight: 600;
+  margin-bottom: 5px;
+  color: #334155;
+}
+
+input, select, textarea {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  font-family: inherit;
+  font-size: 0.95rem;
+  background: #fff;
+  color: var(--text);
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+input:focus, select:focus, textarea:focus {
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.14);
+}
+
+textarea {
+  min-height: 76px;
+  resize: vertical;
+}
+
+.btn-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+button {
+  background: var(--primary);
+  color: #ffffff;
+  border: none;
+  padding: 10px 18px;
+  border-radius: 8px;
+  font-size: 0.92rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s, transform 0.05s;
+}
+
+button:hover {
+  background: var(--primary-dark);
+}
+
+button:active {
+  transform: scale(0.99);
+}
+
+.btn-secondary {
+  background: #e2e8f0;
+  color: #1e293b;
+}
+
+.btn-secondary:hover {
+  background: #cbd5e1;
+}
+
+.btn-edit {
+  background: #0284c7;
+  padding: 7px 13px;
+  font-size: 0.84rem;
+}
+
+.btn-edit:hover {
+  background: #0369a1;
+}
+
+.btn-complete {
+  background: #16a34a;
+  padding: 7px 13px;
+  font-size: 0.84rem;
+}
+
+.btn-complete:hover {
+  background: #15803d;
+}
+
+.btn-delete {
+  background: var(--danger);
+  padding: 7px 13px;
+  font-size: 0.84rem;
+}
+
+.btn-delete:hover {
+  background: var(--danger-dark);
+}
+
+#statusMessage {
+  margin-top: 12px;
+  font-size: 0.92rem;
+  font-weight: 600;
+  min-height: 22px;
+}
+
+.status-ok {
+  color: var(--success);
+}
+
+.status-warn {
+  color: var(--warning);
+}
+
+.controls-bar {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+@media (max-width: 680px) {
+  .controls-bar {
+    grid-template-columns: 1fr;
+  }
+}
+
+.session-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+  gap: 16px;
+}
+
+.session-card {
+  background: var(--surface-alt);
+  border: 1px solid #c7d2fe;
+  border-left: 5px solid var(--primary);
+  border-radius: 12px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.session-card.completed {
+  background: #f0fdf4;
+  border-color: #bbf7d0;
+  border-left-color: #16a34a;
+  opacity: 0.92;
+}
+
+.card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.session-card h3 {
+  margin: 0;
+  font-size: 1.08rem;
+  color: #0f172a;
+}
+
+.session-card.completed h3 {
+  text-decoration: line-through;
+  color: #475569;
+}
+
+.badge {
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 3px 9px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+.badge-high {
+  background: #fee2e2;
+  color: #991b1b;
+}
+
+.badge-medium {
+  background: #fef3c7;
+  color: #92400e;
+}
+
+.badge-low {
+  background: #dbeafe;
+  color: #1e40af;
+}
+
+.meta-line {
+  font-size: 0.86rem;
+  color: #334155;
+  margin: 4px 0;
+}
+
+.notes-text {
+  font-size: 0.9rem;
+  color: #475569;
+  margin: 8px 0 0;
+  white-space: pre-line;
+}
+
+.card-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding-top: 8px;
+  border-top: 1px solid rgba(99, 102, 241, 0.18);
+}
+
+.empty-state {
+  text-align: center;
+  padding: 28px 16px;
+  color: var(--muted);
+  background: #f8fafc;
+  border-radius: 10px;
+  border: 1px dashed #cbd5e1;
+}
+
+footer.app-footer {
+  text-align: center;
+  color: var(--muted);
+  font-size: 0.86rem;
+  margin-top: 12px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="app-wrapper">
+
+  <header class="app-header">
+    <h1>Study &amp; Sprint Planner</h1>
+    <p class="tagline">Plan focused study blocks, track target hours, search topics, and update or remove sessions in real time.</p>
+    <span class="creator-badge">Built by: Anusa P</span>
+  </header>
+
+  <!-- SUMMARY METRICS -->
+  <section class="stats-row" aria-label="Study statistics">
+    <div class="stat-card">
+      <div class="stat-label">Total Sessions</div>
+      <div class="stat-value" id="totalSessions">0</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">Planned Hours</div>
+      <div class="stat-value" id="totalHours">0.0h</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">Completed</div>
+      <div class="stat-value" id="completedCount">0</div>
+    </div>
+  </section>
+
+  <!-- ADD / EDIT STUDY SESSION FORM -->
+  <section class="panel">
+    <h2 id="formTitle">Add New Study Session</h2>
+
+    <form id="sessionForm" novalidate>
+      <input type="hidden" id="editId">
+
+      <div class="form-grid">
+        <div class="form-group">
+          <label for="topic">Topic / Module *</label>
+          <input type="text" id="topic" placeholder="e.g., Process Mining & Workflow Models" required>
+        </div>
+
+        <div class="form-group">
+          <label for="subject">Subject / Track *</label>
+          <input type="text" id="subject" placeholder="e.g., Business Systems / AI" required>
+        </div>
+
+        <div class="form-group">
+          <label for="duration">Duration (Hours) *</label>
+          <input type="number" id="duration" placeholder="e.g., 1.5" min="0.5" max="24" step="0.5" required>
+        </div>
+
+        <div class="form-group">
+          <label for="priority">Priority Level *</label>
+          <select id="priority">
+            <option value="High">High</option>
+            <option value="Medium" selected>Medium</option>
+            <option value="Low">Low</option>
+          </select>
+        </div>
+
+        <div class="form-group full-width">
+          <label for="notes">Key Takeaways / Checklist Notes *</label>
+          <textarea id="notes" placeholder="Write key concepts to review, practice problems, or deliverables..." required></textarea>
+        </div>
+      </div>
+
+      <div class="btn-row">
+        <button type="submit" id="submitBtn">Save Session</button>
+        <button type="button" id="cancelEditBtn" class="btn-secondary" style="display: none;">Cancel Edit</button>
+      </div>
+    </form>
+
+    <p id="statusMessage" role="status"></p>
+  </section>
+
+  <!-- SEARCH, FILTER & SESSION CARDS -->
+  <section class="panel">
+    <h2>Study Sessions</h2>
+
+    <div class="controls-bar">
+      <div class="form-group">
+        <label for="searchInput">Search by Topic or Subject</label>
+        <input type="text" id="searchInput" placeholder="Type a keyword to filter sessions...">
+      </div>
+
+      <div class="form-group">
+        <label for="priorityFilter">Filter by Priority</label>
+        <select id="priorityFilter">
+          <option value="All">All Priorities</option>
+          <option value="High">High</option>
+          <option value="Medium">Medium</option>
+          <option value="Low">Low</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="statusFilter">Filter by Status</label>
+        <select id="statusFilter">
+          <option value="All">All Sessions</option>
+          <option value="Pending">Pending Only</option>
+          <option value="Completed">Completed Only</option>
+        </select>
+      </div>
+    </div>
+
+    <div id="sessionList" class="session-grid"></div>
+  </section>
+
+  <footer class="app-footer">
+    Study &amp; Sprint Planner &bull; Developed by <strong>Anusa P</strong> &bull; Saved automatically in Browser Local Storage
+  </footer>
+
+</div>
+
+<script>
+const AUTHOR_NAME = "Anusa P";
+const STORAGE_KEY = "anusa_study_sprint_sessions_v1";
+
+class StudySession {
+  constructor({ id = Date.now(), topic, subject, duration, priority = "Medium", notes, completed = false }) {
+    this.id = Number(id);
+    this.topic = topic;
+    this.subject = subject;
+    this.duration = Number(duration);
+    this.priority = priority;
+    this.notes = notes;
+    this.completed = Boolean(completed);
+  }
+
+  getFormattedDuration() {
+    return `${this.duration} ${this.duration === 1 ? "hr" : "hrs"}`;
+  }
+}
+
+const defaultSessions = [
+  {
+    id: 101,
+    topic: "Event Logs & Bottleneck Analysis",
+    subject: "Process Mining",
+    duration: 2,
+    priority: "High",
+    notes: "Review case IDs, activity transitions, and rework loops.",
+    completed: false
+  },
+  {
+    id: 102,
+    topic: "Model Quantization & Edge Inference",
+    subject: "Embedded AI",
+    duration: 1.5,
+    priority: "Medium",
+    notes: "Compare float32 vs int8 model size and latency trade-offs.",
+    completed: true
+  },
+  {
+    id: 103,
+    topic: "Structured Technical Documentation",
+    subject: "Technical Writing",
+    duration: 1,
+    priority: "Low",
+    notes: "Draft clear setup steps, architecture summary, and edge cases.",
+    completed: false
+  }
+];
+
+const sessionForm = document.getElementById("sessionForm");
+const formTitle = document.getElementById("formTitle");
+const editIdInput = document.getElementById("editId");
+const topicInput = document.getElementById("topic");
+const subjectInput = document.getElementById("subject");
+const durationInput = document.getElementById("duration");
+const priorityInput = document.getElementById("priority");
+const notesInput = document.getElementById("notes");
+const submitBtn = document.getElementById("submitBtn");
+const cancelEditBtn = document.getElementById("cancelEditBtn");
+const statusMessage = document.getElementById("statusMessage");
+
+const searchInput = document.getElementById("searchInput");
+const priorityFilter = document.getElementById("priorityFilter");
+const statusFilter = document.getElementById("statusFilter");
+const sessionList = document.getElementById("sessionList");
+
+const totalSessionsEl = document.getElementById("totalSessions");
+const totalHoursEl = document.getElementById("totalHours");
+const completedCountEl = document.getElementById("completedCount");
+
+let sessions = [];
+
+const loadFromStorage = () => {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (!raw) {
+      return defaultSessions.map(item => new StudySession(item));
+    }
+    const parsed = JSON.parse(raw);
+    return Array.isArray(parsed)
+      ? parsed.map(item => new StudySession(item))
+      : defaultSessions.map(item => new StudySession(item));
+  } catch (err) {
+    console.error("Failed to read Local Storage:", err);
+    return defaultSessions.map(item => new StudySession(item));
+  }
+};
+
+const saveToStorage = () => {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(sessions));
+};
+
+const showStatus = (msg, type = "ok") => {
+  statusMessage.textContent = msg;
+  statusMessage.className = type === "warn" ? "status-warn" : "status-ok";
+};
+
+const resetFormMode = () => {
+  sessionForm.reset();
+  editIdInput.value = "";
+  formTitle.textContent = "Add New Study Session";
+  submitBtn.textContent = "Save Session";
+  cancelEditBtn.style.display = "none";
+};
+
+const updateStats = () => {
+  const totalSessions = sessions.length;
+  const totalHours = sessions.reduce((sum, s) => sum + Number(s.duration || 0), 0);
+  const completedCount = sessions.filter(s => s.completed).length;
+
+  totalSessionsEl.textContent = totalSessions;
+  totalHoursEl.textContent = `${totalHours.toFixed(1)}h`;
+  completedCountEl.textContent = completedCount;
+};
+
+const getPriorityBadgeClass = (priority) => {
+  if (priority === "High") return "badge badge-high";
+  if (priority === "Low") return "badge badge-low";
+  return "badge badge-medium";
+};
+
+const getFilteredSessions = () => {
+  const query = searchInput.value.trim().toLowerCase();
+  const selectedPriority = priorityFilter.value;
+  const selectedStatus = statusFilter.value;
+
+  return sessions.filter(session => {
+    const matchesQuery =
+      !query ||
+      session.topic.toLowerCase().includes(query) ||
+      session.subject.toLowerCase().includes(query) ||
+      session.notes.toLowerCase().includes(query);
+
+    const matchesPriority =
+      selectedPriority === "All" || session.priority === selectedPriority;
+
+    const matchesStatus =
+      selectedStatus === "All" ||
+      (selectedStatus === "Completed" && session.completed) ||
+      (selectedStatus === "Pending" && !session.completed);
+
+    return matchesQuery && matchesPriority && matchesStatus;
+  });
+};
+
+const renderSessions = () => {
+  updateStats();
+  const visibleSessions = getFilteredSessions();
+  sessionList.innerHTML = "";
+
+  if (visibleSessions.length === 0) {
+    const emptyDiv = document.createElement("div");
+    emptyDiv.className = "empty-state";
+    emptyDiv.textContent = "No matching study sessions found. Add a new session or adjust your filters.";
+    sessionList.appendChild(emptyDiv);
+    return;
+  }
+
+  visibleSessions.forEach(session => {
+    const card = document.createElement("article");
+    card.className = session.completed ? "session-card completed" : "session-card";
+
+    const topRow = document.createElement("div");
+    topRow.className = "card-top";
+
+    const titleEl = document.createElement("h3");
+    titleEl.textContent = session.topic;
+
+    const badgeEl = document.createElement("span");
+    badgeEl.className = getPriorityBadgeClass(session.priority);
+    badgeEl.textContent = session.priority;
+
+    topRow.append(titleEl, badgeEl);
+
+    const bodyDiv = document.createElement("div");
+
+    const subjectP = document.createElement("p");
+    subjectP.className = "meta-line";
+    subjectP.innerHTML = `<strong>Subject:</strong> `;
+    const subjectSpan = document.createElement("span");
+    subjectSpan.textContent = session.subject;
+    subjectP.appendChild(subjectSpan);
+
+    const durationP = document.createElement("p");
+    durationP.className = "meta-line";
+    durationP.innerHTML = `<strong>Duration:</strong> `;
+    const durationSpan = document.createElement("span");
+    durationSpan.textContent = session.getFormattedDuration();
+    durationP.appendChild(durationSpan);
+
+    const statusP = document.createElement("p");
+    statusP.className = "meta-line";
+    statusP.innerHTML = `<strong>Status:</strong> `;
+    const statusSpan = document.createElement("span");
+    statusSpan.textContent = session.completed ? "Completed" : "Pending";
+    statusP.appendChild(statusSpan);
+
+    const notesP = document.createElement("p");
+    notesP.className = "notes-text";
+    notesP.textContent = session.notes;
+
+    bodyDiv.append(subjectP, durationP, statusP, notesP);
+
+    const actionsDiv = document.createElement("div");
+    actionsDiv.className = "card-actions";
+
+    const toggleBtn = document.createElement("button");
+    toggleBtn.type = "button";
+    toggleBtn.className = "btn-complete";
+    toggleBtn.dataset.action = "toggle";
+    toggleBtn.dataset.id = session.id;
+    toggleBtn.textContent = session.completed ? "Mark Pending" : "Mark Done";
+
+    const editBtn = document.createElement("button");
+    editBtn.type = "button";
+    editBtn.className = "btn-edit";
+    editBtn.dataset.action = "edit";
+    editBtn.dataset.id = session.id;
+    editBtn.textContent = "Edit";
+
+    const deleteBtn = document.createElement("button");
+    deleteBtn.type = "button";
+    deleteBtn.className = "btn-delete";
+    deleteBtn.dataset.action = "delete";
+    deleteBtn.dataset.id = session.id;
+    deleteBtn.textContent = "Delete";
+
+    actionsDiv.append(toggleBtn, editBtn, deleteBtn);
+    card.append(topRow, bodyDiv, actionsDiv);
+    sessionList.appendChild(card);
+  });
+};
+
+sessionForm.addEventListener("submit", (event) => {
+  event.preventDefault();
+
+  const topic = topicInput.value.trim();
+  const subject = subjectInput.value.trim();
+  const duration = Number(durationInput.value);
+  const priority = priorityInput.value;
+  const notes = notesInput.value.trim();
+  const editingId = editIdInput.value ? Number(editIdInput.value) : null;
+
+  if (!topic || !subject || !notes) {
+    showStatus("Please fill in the topic, subject, and notes fields.", "warn");
+    return;
+  }
+
+  if (Number.isNaN(duration) || duration < 0.5 || duration > 24) {
+    showStatus("Duration must be between 0.5 and 24 hours.", "warn");
+    return;
+  }
+
+  if (editingId !== null) {
+    sessions = sessions.map(item =>
+      item.id === editingId
+        ? new StudySession({
+            ...item,
+            topic,
+            subject,
+            duration,
+            priority,
+            notes
+          })
+        : item
+    );
+    saveToStorage();
+    renderSessions();
+    resetFormMode();
+    showStatus("Study session updated successfully!", "ok");
+  } else {
+    const created = new StudySession({
+      id: Date.now(),
+      topic,
+      subject,
+      duration,
+      priority,
+      notes,
+      completed: false
+    });
+    sessions = [created, ...sessions];
+    saveToStorage();
+    renderSessions();
+    resetFormMode();
+    showStatus("Study session added to your planner!", "ok");
+  }
+});
+
+cancelEditBtn.addEventListener("click", () => {
+  resetFormMode();
+  showStatus("Edit cancelled.", "warn");
+});
+
+sessionList.addEventListener("click", (event) => {
+  const btn = event.target.closest("button[data-action]");
+  if (!btn) return;
+
+  const action = btn.dataset.action;
+  const id = Number(btn.dataset.id);
+
+  if (action === "toggle") {
+    sessions = sessions.map(item =>
+      item.id === id ? new StudySession({ ...item, completed: !item.completed }) : item
+    );
+    saveToStorage();
+    renderSessions();
+    showStatus("Session status updated!", "ok");
+  } else if (action === "edit") {
+    const target = sessions.find(item => item.id === id);
+    if (!target) return;
+
+    editIdInput.value = target.id;
+    topicInput.value = target.topic;
+    subjectInput.value = target.subject;
+    durationInput.value = target.duration;
+    priorityInput.value = target.priority;
+    notesInput.value = target.notes;
+
+    formTitle.textContent = "Edit Study Session";
+    submitBtn.textContent = "Update Session";
+    cancelEditBtn.style.display = "inline-block";
+    showStatus(`Editing "${target.topic}"...`, "warn");
+    topicInput.focus();
+  } else if (action === "delete") {
+    sessions = sessions.filter(item => item.id !== id);
+    saveToStorage();
+    if (editIdInput.value && Number(editIdInput.value) === id) {
+      resetFormMode();
+    }
+    renderSessions();
+    showStatus("Study session deleted.", "ok");
+  }
+});
+
+searchInput.addEventListener("input", renderSessions);
+priorityFilter.addEventListener("change", renderSessions);
+statusFilter.addEventListener("change", renderSessions);
+
+sessions = loadFromStorage();
+saveToStorage();
+renderSessions();
+console.log(`${AUTHOR_NAME} — Study & Sprint Planner initialized.`);
+</script>
+
+</body>
+</html>

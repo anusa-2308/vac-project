@@ -1,0 +1,823 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HTMLCSS - Anusa P</title>
+  <style>
+    :root {
+      --primary: #4f46e5;
+      --secondary: #ec4899;
+      --accent: #06b6d4;
+      --dark: #0f172a;
+      --light: #f8fafc;
+      --card-bg: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --radius: 14px;
+      --shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.1), 0 8px 10px -6px rgba(15, 23, 42, 0.05);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--light);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    /* Sticky Glassmorphic Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: rgba(255, 255, 255, 0.85);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(15, 23, 42, 0.08);
+      padding: 1rem 2rem;
+    }
+
+    .header-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .brand {
+      font-size: 1.35rem;
+      font-weight: 800;
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: var(--text);
+      font-weight: 600;
+      font-size: 0.88rem;
+      padding: 0.4rem 0.75rem;
+      border-radius: 999px;
+      transition: background 0.25s ease, color 0.25s ease, transform 0.2s ease;
+    }
+
+    nav a:hover {
+      background: var(--primary);
+      color: #fff;
+      transform: translateY(-2px);
+    }
+
+    /* Hero Banner */
+    .hero {
+      text-align: center;
+      padding: 4.5rem 1.5rem;
+      background: linear-gradient(135deg, #1e1b4b, #312e81, #831843);
+      color: #fff;
+    }
+
+    .hero h1 {
+      font-size: clamp(2rem, 5vw, 3.4rem);
+      font-weight: 900;
+      letter-spacing: -0.03em;
+      margin-bottom: 0.75rem;
+    }
+
+    .hero p {
+      font-size: 1.1rem;
+      color: #e2e8f0;
+      max-width: 680px;
+      margin: 0 auto 1.5rem;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 0.45rem 1.1rem;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+
+    /* Main Container */
+    main {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 2.5rem 1.5rem 5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 3rem;
+    }
+
+    section {
+      background: var(--card-bg);
+      border-radius: var(--radius);
+      padding: 2rem;
+      box-shadow: var(--shadow);
+      border: 1px solid rgba(15, 23, 42, 0.06);
+      scroll-margin-top: 90px;
+    }
+
+    section h2 {
+      font-size: 1.6rem;
+      margin-bottom: 0.4rem;
+      color: var(--dark);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .section-desc {
+      color: var(--muted);
+      margin-bottom: 1.5rem;
+      font-size: 0.95rem;
+    }
+
+    .demo-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.25rem;
+    }
+
+    .box-card {
+      background: #f1f5f9;
+      border-radius: 10px;
+      padding: 1.25rem;
+      border: 1px solid #e2e8f0;
+    }
+
+    .box-card h3 {
+      font-size: 1rem;
+      margin-bottom: 0.6rem;
+      color: var(--primary);
+    }
+
+    code {
+      background: #e2e8f0;
+      padding: 0.15rem 0.4rem;
+      border-radius: 5px;
+      font-size: 0.84rem;
+      color: #be185d;
+    }
+
+    /* 1. Typography */
+    .typo-serif { font-family: Georgia, "Times New Roman", serif; font-size: 1.15rem; }
+    .typo-mono { font-family: "Courier New", monospace; letter-spacing: 2px; }
+    .typo-upper { text-transform: uppercase; font-weight: 800; letter-spacing: 0.15em; }
+    .typo-shadow {
+      font-size: 1.5rem;
+      font-weight: 900;
+      color: var(--primary);
+      text-shadow: 2px 2px 0px #c7d2fe, 4px 4px 10px rgba(79, 70, 229, 0.35);
+    }
+    .typo-wavy {
+      text-decoration: underline wavy var(--secondary) 2px;
+      text-underline-offset: 4px;
+    }
+    .typo-gradient {
+      font-size: 1.5rem;
+      font-weight: 900;
+      background: linear-gradient(90deg, #4f46e5, #ec4899, #f59e0b);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    /* 2. Box Model & Backgrounds */
+    .box-model-diagram {
+      background: #fde68a; /* Margin */
+      padding: 16px;
+      border: 2px dashed #d97706;
+      text-align: center;
+      font-size: 0.85rem;
+      font-weight: 700;
+    }
+    .box-model-border {
+      background: #93c5fd; /* Border */
+      padding: 12px;
+      border: 5px solid #1d4ed8;
+      margin-top: 6px;
+    }
+    .box-model-padding {
+      background: #a7f3d0; /* Padding */
+      padding: 16px;
+    }
+    .box-model-content {
+      background: #ffffff; /* Content */
+      padding: 12px;
+      border: 1px solid #059669;
+    }
+
+    .grad-linear {
+      height: 90px;
+      border-radius: 8px;
+      background: linear-gradient(135deg, #06b6d4, #3b82f6, #8b5cf6);
+      display: grid;
+      place-items: center;
+      color: #fff;
+      font-weight: 700;
+    }
+    .grad-radial {
+      height: 90px;
+      border-radius: 8px;
+      background: radial-gradient(circle, #f43f5e, #881337);
+      display: grid;
+      place-items: center;
+      color: #fff;
+      font-weight: 700;
+    }
+    .grad-conic {
+      height: 90px;
+      border-radius: 8px;
+      background: conic-gradient(from 45deg, #f59e0b, #10b981, #3b82f6, #ec4899, #f59e0b);
+      display: grid;
+      place-items: center;
+      color: #fff;
+      font-weight: 700;
+      text-shadow: 0 1px 4px rgba(0,0,0,0.6);
+    }
+
+    .overflow-box {
+      height: 95px;
+      overflow-y: auto;
+      background: #fff;
+      padding: 0.75rem;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      font-size: 0.88rem;
+    }
+
+    /* 3. Display & Positioning */
+    .disp-block { display: block; background: #c7d2fe; padding: 6px; margin-bottom: 6px; border-radius: 4px; }
+    .disp-inline { display: inline; background: #fbcfe8; padding: 3px 6px; border-radius: 4px; }
+    .disp-inline-block { display: inline-block; width: 110px; height: 42px; background: #bae6fd; text-align: center; line-height: 42px; border-radius: 4px; margin-top: 6px; font-size: 0.85rem; }
+
+    .pos-stage {
+      position: relative;
+      height: 150px;
+      background: #e2e8f0;
+      border-radius: 8px;
+      overflow: hidden;
+    }
+    .pos-box {
+      position: absolute;
+      width: 90px;
+      height: 60px;
+      border-radius: 6px;
+      color: #fff;
+      font-size: 0.8rem;
+      font-weight: 700;
+      display: grid;
+      place-items: center;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+    }
+    .z1 { top: 20px; left: 20px; background: #ef4444; z-index: 1; }
+    .z2 { top: 45px; left: 65px; background: #3b82f6; z-index: 3; }
+    .z3 { top: 70px; left: 110px; background: #10b981; z-index: 2; }
+
+    /* 4. Flexbox */
+    .flex-demo {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      background: #e0e7ff;
+      padding: 1rem;
+      border-radius: 8px;
+      min-height: 110px;
+      margin-bottom: 1rem;
+    }
+    .flex-item {
+      background: var(--primary);
+      color: #fff;
+      padding: 0.75rem 1rem;
+      border-radius: 6px;
+      font-weight: 700;
+      text-align: center;
+    }
+    .flex-grow-item {
+      flex-grow: 1;
+      background: var(--secondary);
+    }
+    .flex-reverse {
+      flex-direction: row-reverse;
+      background: #fce7f3;
+    }
+
+    /* 5. CSS Grid */
+    .grid-areas {
+      display: grid;
+      grid-template-areas:
+        "ghead ghead"
+        "gside gmain"
+        "gfoot gfoot";
+      grid-template-columns: 140px 1fr;
+      gap: 0.6rem;
+      margin-bottom: 1.25rem;
+    }
+    .grid-areas > div {
+      padding: 0.85rem;
+      border-radius: 6px;
+      color: #fff;
+      font-weight: 700;
+      text-align: center;
+    }
+    .g-head { grid-area: ghead; background: #1e293b; }
+    .g-side { grid-area: gside; background: #0284c7; }
+    .g-main { grid-area: gmain; background: #4f46e5; min-height: 80px; display: grid; place-items: center; }
+    .g-foot { grid-area: gfoot; background: #334155; }
+
+    .grid-spans {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+      gap: 0.6rem;
+    }
+    .span-tile {
+      background: #10b981;
+      color: #fff;
+      padding: 1rem;
+      border-radius: 6px;
+      font-weight: 700;
+      text-align: center;
+    }
+    .span-2 {
+      grid-column: span 2;
+      background: #f59e0b;
+    }
+
+    /* 6. Filters, Clip-path & 3D Transforms */
+    .filter-box {
+      height: 90px;
+      border-radius: 8px;
+      background: linear-gradient(135deg, #f97316, #ec4899, #6366f1);
+      color: #fff;
+      font-weight: 800;
+      display: grid;
+      place-items: center;
+      transition: filter 0.4s ease, transform 0.4s ease;
+      cursor: pointer;
+    }
+    .f-blur:hover { filter: blur(3px); }
+    .f-gray { filter: grayscale(100%); }
+    .f-gray:hover { filter: grayscale(0%); }
+    .f-hue:hover { filter: hue-rotate(140deg); }
+
+    .clip-poly {
+      height: 100px;
+      background: linear-gradient(135deg, #06b6d4, #3b82f6);
+      clip-path: polygon(50% 0%, 100% 38%, 82% 100%, 18% 100%, 0% 38%);
+      display: grid;
+      place-items: center;
+      color: #fff;
+      font-weight: 700;
+      transition: transform 0.4s ease;
+    }
+    .clip-poly:hover {
+      transform: rotate(15deg) scale(1.08);
+    }
+
+    /* 3D Flip Card */
+    .flip-scene {
+      perspective: 800px;
+      height: 130px;
+    }
+    .flip-card {
+      width: 100%;
+      height: 100%;
+      position: relative;
+      transform-style: preserve-3d;
+      transition: transform 0.7s cubic-bezier(0.4, 0.2, 0.2, 1);
+      cursor: pointer;
+    }
+    .flip-scene:hover .flip-card {
+      transform: rotateY(180deg);
+    }
+    .flip-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      border-radius: 10px;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      color: #fff;
+      padding: 1rem;
+      text-align: center;
+    }
+    .flip-front {
+      background: linear-gradient(135deg, #4f46e5, #7c3aed);
+    }
+    .flip-back {
+      background: linear-gradient(135deg, #ec4899, #f43f5e);
+      transform: rotateY(180deg);
+    }
+
+    /* 7. Keyframe Animations */
+    @keyframes bounceBall {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-22px); }
+    }
+    @keyframes spinRing {
+      to { transform: rotate(360deg); }
+    }
+    @keyframes pulseGlow {
+      0% { box-shadow: 0 0 0 0 rgba(236, 72, 153, 0.7); }
+      70% { box-shadow: 0 0 0 18px rgba(236, 72, 153, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(236, 72, 153, 0); }
+    }
+    @keyframes morphBlob {
+      0%, 100% { border-radius: 42% 58% 70% 30% / 45% 45% 55% 55%; }
+      50% { border-radius: 70% 30% 46% 54% / 30% 29% 71% 70%; }
+    }
+    @keyframes marqueeScroll {
+      0% { transform: translateX(0%); }
+      100% { transform: translateX(-50%); }
+    }
+
+    .anim-stage {
+      display: grid;
+      place-items: center;
+      height: 110px;
+    }
+    .ball {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: var(--primary);
+      animation: bounceBall 1s ease-in-out infinite;
+    }
+    .spinner {
+      width: 44px;
+      height: 44px;
+      border: 5px solid #cbd5e1;
+      border-top-color: var(--secondary);
+      border-radius: 50%;
+      animation: spinRing 0.9s linear infinite;
+    }
+    .pulse-dot {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: var(--secondary);
+      animation: pulseGlow 1.6s infinite;
+    }
+    .blob {
+      width: 75px;
+      height: 75px;
+      background: linear-gradient(135deg, #06b6d4, #4f46e5);
+      animation: morphBlob 3.5s ease-in-out infinite;
+    }
+
+    .marquee-wrap {
+      overflow: hidden;
+      background: var(--dark);
+      color: #fff;
+      padding: 0.75rem 0;
+      border-radius: 8px;
+      margin-top: 1.25rem;
+      white-space: nowrap;
+    }
+    .marquee-track {
+      display: inline-block;
+      animation: marqueeScroll 14s linear infinite;
+    }
+    .marquee-wrap:hover .marquee-track {
+      animation-play-state: paused;
+    }
+
+    /* 8. Pure CSS Interactive Controls (:checked) */
+    .css-tabs input[type="radio"] {
+      display: none;
+    }
+    .tab-labels {
+      display: flex;
+      gap: 0.5rem;
+      margin-bottom: 0.75rem;
+    }
+    .tab-labels label {
+      padding: 0.5rem 1rem;
+      background: #e2e8f0;
+      border-radius: 6px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: background 0.25s, color 0.25s;
+    }
+    #tab1:checked ~ .tab-labels label[for="tab1"],
+    #tab2:checked ~ .tab-labels label[for="tab2"],
+    #tab3:checked ~ .tab-labels label[for="tab3"] {
+      background: var(--primary);
+      color: #fff;
+    }
+    .tab-panel {
+      display: none;
+      padding: 1rem;
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+    }
+    #tab1:checked ~ .panels .panel1,
+    #tab2:checked ~ .panels .panel2,
+    #tab3:checked ~ .panels .panel3 {
+      display: block;
+    }
+
+    /* Accordion */
+    .accordion input[type="checkbox"] {
+      display: none;
+    }
+    .accordion label {
+      display: block;
+      padding: 0.75rem 1rem;
+      background: var(--dark);
+      color: #fff;
+      font-weight: 700;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    .accordion-content {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.4s ease, padding 0.4s ease;
+      background: #f1f5f9;
+      border-radius: 0 0 8px 8px;
+      padding: 0 1rem;
+    }
+    .accordion input[type="checkbox"]:checked ~ .accordion-content {
+      max-height: 140px;
+      padding: 0.85rem 1rem;
+    }
+
+    footer {
+      text-align: center;
+      padding: 2rem 1rem;
+      background: var(--dark);
+      color: #cbd5e1;
+      font-size: 0.92rem;
+    }
+    footer strong {
+      color: #fff;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="header-inner">
+      <div class="brand">HTMLCSS &bull; Anusa P</div>
+      <nav>
+        <a href="#typography">Typography</a>
+        <a href="#box-model">Box Model</a>
+        <a href="#positioning">Positioning</a>
+        <a href="#flexbox">Flexbox</a>
+        <a href="#grid">CSS Grid</a>
+        <a href="#transforms">3D &amp; Filters</a>
+        <a href="#animations">Animations</a>
+        <a href="#interactive">Pure CSS UI</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="hero">
+    <h1>HTMLCSS</h1>
+    <p>An interactive showcase of CSS3 properties, layouts, transitions, and keyframe animations built with zero JavaScript.</p>
+    <span class="badge">Created by Anusa P</span>
+  </div>
+
+  <main>
+
+    <!-- 1. Typography -->
+    <section id="typography">
+      <h2>1. Typography &amp; Text Effects</h2>
+      <p class="section-desc">Demonstrating <code>font-family</code>, <code>letter-spacing</code>, <code>text-shadow</code>, <code>text-decoration</code>, and <code>background-clip: text</code>.</p>
+      <div class="demo-grid">
+        <div class="box-card">
+          <h3>Font Families &amp; Spacing</h3>
+          <p class="typo-serif">Classic Serif Typeface</p>
+          <p class="typo-mono">Monospace Spacing</p>
+          <p class="typo-upper">Uppercase Tracking</p>
+        </div>
+        <div class="box-card">
+          <h3>Shadows &amp; Decorations</h3>
+          <p class="typo-shadow">Layered Text Shadow</p>
+          <p class="typo-wavy">Wavy Underline Decoration</p>
+        </div>
+        <div class="box-card">
+          <h3>Gradient Clipped Text</h3>
+          <p class="typo-gradient">Linear Gradient Fill</p>
+          <p>Powered by <code>-webkit-background-clip: text</code>.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Box Model & Backgrounds -->
+    <section id="box-model">
+      <h2>2. Box Model, Gradients &amp; Overflow</h2>
+      <p class="section-desc">Visualizing <code>margin</code>, <code>border</code>, <code>padding</code>, CSS gradients, and scrollable <code>overflow</code>.</p>
+      <div class="demo-grid">
+        <div class="box-card">
+          <h3>CSS Box Model</h3>
+          <div class="box-model-diagram">
+            Margin
+            <div class="box-model-border">
+              Border
+              <div class="box-model-padding">
+                Padding
+                <div class="box-model-content">Content (Anusa P)</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="box-card">
+          <h3>CSS Gradients</h3>
+          <div class="grad-linear" style="margin-bottom:8px;">linear-gradient()</div>
+          <div class="grad-radial" style="margin-bottom:8px;">radial-gradient()</div>
+          <div class="grad-conic">conic-gradient()</div>
+        </div>
+        <div class="box-card">
+          <h3>Overflow Scroll</h3>
+          <div class="overflow-box">
+            <strong>overflow-y: auto</strong><br>
+            When content exceeds the fixed container height, CSS automatically renders a scrollbar without JavaScript. Keep scrolling inside this box to inspect how overflow clipping behaves cleanly inside bounded layouts.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Display & Positioning -->
+    <section id="positioning">
+      <h2>3. Display &amp; Z-Index Positioning</h2>
+      <p class="section-desc">Comparing <code>block</code>, <code>inline</code>, <code>inline-block</code>, and <code>position: absolute</code> with <code>z-index</code>.</p>
+      <div class="demo-grid">
+        <div class="box-card">
+          <h3>Display Modes</h3>
+          <span class="disp-block">display: block (full width)</span>
+          <span class="disp-inline">inline 1</span>
+          <span class="disp-inline">inline 2</span><br>
+          <span class="disp-inline-block">inline-block</span>
+          <span class="disp-inline-block">inline-block</span>
+        </div>
+        <div class="box-card">
+          <h3>Absolute Stacking (z-index)</h3>
+          <div class="pos-stage">
+            <div class="pos-box z1">z-index: 1</div>
+            <div class="pos-box z2">z-index: 3</div>
+            <div class="pos-box z3">z-index: 2</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Flexbox -->
+    <section id="flexbox">
+      <h2>4. Flexbox Layout</h2>
+      <p class="section-desc">One-dimensional flexible box alignment using <code>justify-content</code>, <code>flex-grow</code>, and <code>flex-direction</code>.</p>
+      <div class="flex-demo">
+        <div class="flex-item">Item 1</div>
+        <div class="flex-item flex-grow-item">Item 2 (flex-grow: 1)</div>
+        <div class="flex-item">Item 3</div>
+      </div>
+      <div class="flex-demo flex-reverse">
+        <div class="flex-item">First in HTML</div>
+        <div class="flex-item">Second in HTML</div>
+        <div class="flex-item">Third (row-reverse)</div>
+      </div>
+    </section>
+
+    <!-- 5. CSS Grid -->
+    <section id="grid">
+      <h2>5. CSS Grid Layout</h2>
+      <p class="section-desc">Two-dimensional layouts using <code>grid-template-areas</code> and responsive <code>repeat(auto-fit, minmax())</code>.</p>
+      <div class="grid-areas">
+        <div class="g-head">Header Area</div>
+        <div class="g-side">Sidebar</div>
+        <div class="g-main">Main Content Area</div>
+        <div class="g-foot">Footer Area &mdash; Anusa P</div>
+      </div>
+      <div class="grid-spans">
+        <div class="span-tile">Tile 1</div>
+        <div class="span-tile span-2">Tile 2 (grid-column: span 2)</div>
+        <div class="span-tile">Tile 3</div>
+      </div>
+    </section>
+
+    <!-- 6. Filters, Clip-Path & 3D Transforms -->
+    <section id="transforms">
+      <h2>6. Filters, Clip-Paths &amp; 3D Transitions</h2>
+      <p class="section-desc">Hover over each card to trigger hardware-accelerated CSS transitions and 3D perspective flips.</p>
+      <div class="demo-grid">
+        <div class="box-card">
+          <h3>CSS Filters (Hover)</h3>
+          <div class="filter-box f-blur" style="margin-bottom:8px;">Hover: blur(3px)</div>
+          <div class="filter-box f-gray" style="margin-bottom:8px;">Hover: grayscale(0%)</div>
+          <div class="filter-box f-hue">Hover: hue-rotate(140deg)</div>
+        </div>
+        <div class="box-card">
+          <h3>Clip-Path &amp; 2D Transform</h3>
+          <div class="clip-poly">Pentagon Clip</div>
+          <p style="margin-top:0.75rem; font-size:0.88rem;">Hover to trigger <code>rotate()</code> and <code>scale()</code>.</p>
+        </div>
+        <div class="box-card">
+          <h3>3D Flip Card (Hover)</h3>
+          <div class="flip-scene">
+            <div class="flip-card">
+              <div class="flip-face flip-front">Hover Me (Front)<br>perspective: 800px</div>
+              <div class="flip-face flip-back">3D Back Face!<br>Anusa P</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. Keyframe Animations -->
+    <section id="animations">
+      <h2>7. CSS Keyframe Animations</h2>
+      <p class="section-desc">Continuous <code>@keyframes</code> animations running purely on the browser compositor.</p>
+      <div class="demo-grid">
+        <div class="box-card">
+          <h3>Bounce (translateY)</h3>
+          <div class="anim-stage"><div class="ball"></div></div>
+        </div>
+        <div class="box-card">
+          <h3>Spinner (rotate)</h3>
+          <div class="anim-stage"><div class="spinner"></div></div>
+        </div>
+        <div class="box-card">
+          <h3>Sonar Pulse (box-shadow)</h3>
+          <div class="anim-stage"><div class="pulse-dot"></div></div>
+        </div>
+        <div class="box-card">
+          <h3>Morphing Blob (border-radius)</h3>
+          <div class="anim-stage"><div class="blob"></div></div>
+        </div>
+      </div>
+
+      <div class="marquee-wrap">
+        <div class="marquee-track">
+          &nbsp;&bull; Pure CSS Marquee (Hover to pause via animation-play-state: paused) &bull; HTMLCSS by Anusa P &bull; Flexbox &bull; CSS Grid &bull; 3D Transforms &bull; Keyframes &bull; Pure CSS Marquee (Hover to pause via animation-play-state: paused) &bull; HTMLCSS by Anusa P &bull; Flexbox &bull; CSS Grid &bull; 3D Transforms &bull; Keyframes
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. Pure CSS Interactivity -->
+    <section id="interactive">
+      <h2>8. Pure CSS Interactive UI (Zero JS)</h2>
+      <p class="section-desc">Using hidden inputs and the <code>:checked</code> pseudo-class sibling selector (<code>~</code>) for tabs and accordions.</p>
+      <div class="demo-grid">
+        <div class="box-card css-tabs">
+          <h3>Radio-Button Tabs</h3>
+          <input type="radio" name="tabs" id="tab1" checked>
+          <input type="radio" name="tabs" id="tab2">
+          <input type="radio" name="tabs" id="tab3">
+          <div class="tab-labels">
+            <label for="tab1">Flexbox</label>
+            <label for="tab2">Grid</label>
+            <label for="tab3">Author</label>
+          </div>
+          <div class="panels">
+            <div class="tab-panel panel1">Flexbox excels at aligning items along a single row or column axis.</div>
+            <div class="tab-panel panel2">CSS Grid controls both rows and columns simultaneously for page layouts.</div>
+            <div class="tab-panel panel3">Designed and coded in pure HTML &amp; CSS by <strong>Anusa P</strong>.</div>
+          </div>
+        </div>
+
+        <div class="box-card accordion">
+          <h3>Checkbox Accordion</h3>
+          <input type="checkbox" id="acc1">
+          <label for="acc1">Click to Toggle Accordion Drawer &#9662;</label>
+          <div class="accordion-content">
+            This smooth drawer expansion transitions <code>max-height</code> using only a hidden checkbox and <code>:checked ~ .accordion-content</code>!
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <p>&copy; 2026 <strong>Anusa P</strong> &bull; HTMLCSS Showcase (100% Pure HTML &amp; CSS, Zero JavaScript)</p>
+  </footer>
+
+</body>
+</html>
